@@ -256,12 +256,20 @@ Using the final ACE potential with the `calphy` package:
 calculations:
 - element: Ru
   lattice: hcp
+  mass: 101.1
+  equilibration_control: nose-hoover
   md:
     timestep: 0.001
+  mode: ts
   n_equilibration_steps: 10000
   n_switching_steps: 100000
   pair_style: pace
   pair_coeff: '* * ./potentials/Ru.yace Ru'
+  repeat:
+  - 18
+  - 18
+  - 18
+  pressure: 0.0
   temperature:
   - 300.0
   - 2523.0
