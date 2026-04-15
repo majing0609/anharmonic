@@ -1,0 +1,61 @@
+# Build artifacts
+dist/
+build/
+*.egg-info/
+*.egg
+.eggs/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Testing
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Type checking
+.mypy_cache/
+
+# UV lock file (optional - uncomment if you want to track it)
+# uv.lock
+
+# Local development
+.env
+.env.local
+
+# Project-specific: offline installation materials (not for GitHub)
+myace-install/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Data files (optional - adjust as needed)
+# *.pckl.gzip
+# *.parquet
+# *.h5
+# *.hdf5
+
+# Logs
+*.log

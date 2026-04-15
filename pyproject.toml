@@ -1,0 +1,66 @@
+[project]
+name = "myace"
+version = "0.1.0"
+description = "Tooling layer for ACE-based anharmonic free-energy workflows"
+authors = [
+    { name = "Wenping Guo", email = "ybyygu@gmail.com" }
+]
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+keywords = ["ace", "machine-learning", "interatomic-potentials", "active-learning", "materials-science"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+dependencies = [
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    "ase>=3.23.0",
+    "tqdm>=4.66.0",
+    "pyarrow>=15.0.0",
+]
+
+[project.optional-dependencies]
+plotting = [
+    "plotly>=5.0.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ipython>=8.0.0",
+]
+nep = [
+    "calorine>=3.0",
+]
+
+[project.scripts]
+collect-data = "myace.cli.collect_data:main"
+ace-learn = "myace.cli.active_learning_tool:main"
+
+[project.urls]
+Homepage = "https://github.com/spdkit/anharmonic"
+Documentation = "https://github.com/spdkit/anharmonic#readme"
+Repository = "https://github.com/spdkit/anharmonic"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+package = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/myace"]
+
+[tool.hatch.build.targets.sdist]
+exclude = [
+    "/tests",
+    "/data",
+]
